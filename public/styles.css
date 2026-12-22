@@ -1,0 +1,254 @@
+:root {
+  color-scheme: dark;
+  --bg: #14110e;
+  --panel: #221c16;
+  --ink: #f3ead8;
+  --muted: #b3a48f;
+  --line: #3b3228;
+  --accent: #e0b15a;
+  --accent-ink: #23180a;
+  font-family: "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  width: min(1280px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1, h2 { margin: 0.2rem 0 0; }
+.lede, .updated, .status { color: var(--muted); }
+.lede { margin: 0.45rem 0 0; }
+
+.exchange {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.35rem;
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.updated {
+  display: grid;
+  width: 0;
+  min-width: 100%;
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: right;
+}
+
+.rate img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 0.8rem;
+  align-items: end;
+  margin-top: 1.6rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+select, input, button {
+  font: inherit;
+}
+
+select, input[type="search"], input[type="number"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.categories button {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
+}
+
+.categories button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.catalog, .summary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 7.5rem 8.5rem;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child { border-bottom: 0; }
+
+.item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.item-name { font-weight: 650; }
+.item-meta, .line-total, .empty { color: var(--muted); font-size: 0.86rem; }
+.line-total { text-align: right; color: var(--ink); }
+
+.qty {
+  display: grid;
+  grid-template-columns: 2rem 1fr 2rem;
+  gap: 0.25rem;
+}
+
+.qty button {
+  padding: 0.35rem 0;
+}
+
+.qty input {
+  text-align: center;
+  padding: 0.35rem 0.2rem;
+}
+
+.summary {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.summary-head button {
+  padding: 0.4rem 0.7rem;
+}
+
+.totals {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.9rem 0;
+}
+
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.total-row span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.total-row img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.used {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.used li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .toolbar, .layout, .item {
+    grid-template-columns: 1fr;
+  }
+
+  .summary { position: static; }
+  .line-total { text-align: left; }
+}

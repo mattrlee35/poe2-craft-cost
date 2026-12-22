@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoE 2 craft cost</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Path of Exile 2</p>
+          <h1>Craft cost</h1>
+          <p class="lede">Enter how many crafting items you used. Prices come from poe.ninja.</p>
+        </div>
+        <div class="exchange">
+          <div id="rate" class="rate" hidden></div>
+          <p id="updated" class="updated"></p>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <label>
+          League
+          <select id="league"></select>
+        </label>
+        <label class="query">
+          Search
+          <input id="query" type="search" placeholder="Exalted Orb, Whittling, Essence of the Body" autocomplete="off" />
+        </label>
+      </section>
+
+      <nav id="categories" class="categories" aria-label="Crafting categories"></nav>
+      <p id="status" class="status" role="status"></p>
+
+      <div class="layout">
+        <section id="catalog" class="catalog" aria-live="polite"></section>
+        <aside class="summary">
+          <div class="summary-head">
+            <h2>Spent</h2>
+            <button id="reset" type="button">Reset</button>
+          </div>
+          <div id="totals" class="totals"></div>
+          <ul id="used" class="used"></ul>
+        </aside>
+      </div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
