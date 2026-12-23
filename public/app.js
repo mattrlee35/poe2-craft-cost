@@ -69,6 +69,38 @@ function setQuantity(id, value) {
   renderSummary()
 }
 
+function quantityControls(item) {
+  const qty = document.createElement('div')
+  qty.className = 'qty'
+  const minus = document.createElement('button')
+  minus.type = 'button'
+  minus.textContent = '−'
+  minus.setAttribute('aria-label', `Decrease ${item.name}`)
+  minus.addEventListener('click', () => setQuantity(item.id, quantityOf(item.id) - 1))
+  const input = document.createElement('input')
+  input.type = 'number'
+  input.min = '0'
+  input.step = '1'
+  input.size = 1
+  input.value = String(quantityOf(item.id) || '')
+  input.placeholder = '0'
+  input.setAttribute('aria-label', `${item.name} quantity`)
+  input.addEventListener('change', () => setQuantity(item.id, input.value))
+  const plus = document.createElement('button')
+  plus.type = 'button'
+  plus.textContent = '+'
+  plus.setAttribute('aria-label', `Increase ${item.name}`)
+  plus.addEventListener('click', () => setQuantity(item.id, quantityOf(item.id) + 1))
+  const price = document.createElement('div')
+  price.className = 'item-price'
+  price.textContent = unitPrice(item)
+  minus.className = 'qty-minus'
+  input.className = 'qty-input'
+  plus.className = 'qty-plus'
+  qty.append(price, minus, input, plus)
+  return qty
+}
+
 function categoryIds() {
   return [...new Set(state.items.map((item) => item.category))]
 }
@@ -174,39 +206,17 @@ function renderCatalog() {
     icon.src = item.icon
     icon.alt = ''
     const info = document.createElement('div')
+    info.className = 'item-info'
     const name = document.createElement('div')
     name.className = 'item-name'
     name.textContent = item.name
-    const meta = document.createElement('div')
-    meta.className = 'item-meta'
-    meta.textContent = `${item.categoryLabel} · ${unitPrice(item)}`
-    info.append(name, meta)
+    info.append(name)
 
-    const qty = document.createElement('div')
-    qty.className = 'qty'
-    const minus = document.createElement('button')
-    minus.type = 'button'
-    minus.textContent = '−'
-    minus.addEventListener('click', () => setQuantity(item.id, quantityOf(item.id) - 1))
-    const input = document.createElement('input')
-    input.type = 'number'
-    input.min = '0'
-    input.step = '1'
-    input.value = String(quantityOf(item.id) || '')
-    input.placeholder = '0'
-    input.addEventListener('change', () => setQuantity(item.id, input.value))
-    const plus = document.createElement('button')
-    plus.type = 'button'
-    plus.textContent = '+'
-    plus.addEventListener('click', () => setQuantity(item.id, quantityOf(item.id) + 1))
-    qty.append(minus, input, plus)
+    const qty = quantityControls(item)
 
-    const line = document.createElement('div')
-    line.className = 'line-total'
     const used = quantityOf(item.id)
-    line.textContent = used ? unitPrice({ divine: item.divine * used, exalted: item.exalted == null ? null : item.exalted * used }) : ''
-
-    row.append(icon, info, qty, line)
+    row.classList.toggle('used', used > 0)
+    row.append(icon, info, qty)
     catalogEl.append(row)
   }
 }
@@ -248,14 +258,28 @@ function renderSummary() {
   }
   for (const item of used) {
     const row = document.createElement('li')
+    const icon = document.createElement('img')
+    icon.className = 'used-icon'
+    icon.src = item.icon
+    icon.alt = ''
     const name = document.createElement('span')
-    name.textContent = `${item.quantity} × ${item.name}`
+    name.className = 'used-name'
+    name.textContent = item.name
     const cost = document.createElement('span')
+    cost.className = 'used-cost'
     cost.textContent = unitPrice({
       divine: item.divine * item.quantity,
       exalted: item.exalted == null ? null : item.exalted * item.quantity,
     })
-    row.append(name, cost)
+    const input = document.createElement('input')
+    input.type = 'number'
+    input.min = '0'
+    input.step = '1'
+    input.value = String(item.quantity)
+    input.className = 'used-qty'
+    input.setAttribute('aria-label', `${item.name} quantity`)
+    input.addEventListener('change', () => setQuantity(item.id, input.value))
+    row.append(icon, name, input, cost)
     usedEl.append(row)
   }
 }
