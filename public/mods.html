@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoE 2 item mods</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page page-wide">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Path of Exile 2</p>
+          <h1>Item mods</h1>
+          <p class="lede">Pick an item category and subtype to see every prefix and suffix it can roll.</p>
+        </div>
+      </header>
+
+      <nav class="site-nav" aria-label="Pages">
+        <a href="/">Spend</a>
+        <a href="/mods" class="active">Mods</a>
+      </nav>
+
+      <section class="toolbar calc-toolbar mods-toolbar">
+        <label>
+          Item class
+          <select id="itemClass"></select>
+        </label>
+        <label>
+          Item level
+          <input id="ilvl" type="number" min="1" max="100" value="82" />
+        </label>
+      </section>
+
+      <div id="subtypes" class="base-list" hidden></div>
+      <p id="status" class="status" role="status"></p>
+
+      <div class="calc-layout">
+        <section class="mod-panel">
+          <div class="mod-head">
+            <h2>Prefixes</h2>
+            <input id="prefixQuery" type="search" placeholder="Search modifiers" autocomplete="off" />
+          </div>
+          <div id="prefixes" class="mod-list"></div>
+        </section>
+
+        <aside class="item-card">
+          <p class="eyebrow" id="itemClassLabel">Item</p>
+          <h2 id="itemName">Choose a category</h2>
+          <p id="itemMeta" class="item-meta"></p>
+        </aside>
+
+        <section class="mod-panel">
+          <div class="mod-head">
+            <h2>Suffixes</h2>
+            <input id="suffixQuery" type="search" placeholder="Search modifiers" autocomplete="off" />
+          </div>
+          <div id="suffixes" class="mod-list"></div>
+        </section>
+      </div>
+    </main>
+    <script src="/mods.js"></script>
+  </body>
+</html>

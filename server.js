@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { craftBases, craftClassPool, craftPool } from './craft-data.js'
 
 const PORT = Number(process.env.PORT) || 5181
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
@@ -49,7 +50,10 @@ const EXCLUDED_NAMES = new Set([
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/mods': ['mods.html', 'text/html; charset=utf-8'],
+  '/mods.html': ['mods.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/mods.js': ['mods.js', 'text/javascript; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
 }
 
@@ -220,6 +224,29 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/catalog') {
       const league = url.searchParams.get('league') || 'Conquerors of Wraeclast'
       send(res, 200, await craftingCatalog(league))
+      return
+    }
+    if (url.pathname === '/api/craft/bases') {
+      send(res, 200, await craftBases(ROOT, USER_AGENT))
+      return
+    }
+    if (url.pathname === '/api/craft/pool') {
+      const itemClass = url.searchParams.get('class')
+      if (itemClass) {
+        const pool = await craftClassPool(ROOT, USER_AGENT, itemClass, url.searchParams.get('subtype') || '')
+        if (!pool) {
+          send(res, 404, { error: 'Unknown item class' })
+          return
+        }
+        send(res, 200, pool)
+        return
+      }
+      const pool = await craftPool(ROOT, USER_AGENT, url.searchParams.get('base') || '')
+      if (!pool) {
+        send(res, 404, { error: 'Unknown crafting base' })
+        return
+      }
+      send(res, 200, pool)
       return
     }
     const file = FILES[url.pathname]
